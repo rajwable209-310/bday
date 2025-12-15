@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Special Message 💌</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: linear-gradient(120deg, #a18cd1, #fbc2eb);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .box {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        animation: fadeIn 2s ease;
+        max-width: 500px;
+    }
+
+    h1 {
+        color: #ff4081;
+    }
+
+    p {
+        font-size: 18px;
+        color: #444;
+        line-height: 1.6;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 22px;
+        border: none;
+        border-radius: 25px;
+        background: #ff4081;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0; transform: scale(0.8);}
+        to {opacity: 1; transform: scale(1);}
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Background Music -->
+<audio id="bgMusic" loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box">
+    <h1>💖 For You, Anushka 💖</h1>
+
+    <p>
+        On this special day, I just want you to know how amazing you are ✨  
+        Your kindness, smile, and warmth make everything better.
+    </p>
+
+    <p>
+        May your life be filled with love, success, and endless happiness 🌸  
+        You truly deserve the best 💕
+    </p>
+
+    <!-- 🎵 MUSIC BUTTON -->
+    <button id="musicBtn" onclick="toggleMusic()">⏸ Pause Music</button>
+
+    <button onclick="goBack()">⬅ Back</button>
+</div>
+
+<script>
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    // 🎶 Autoplay when page loads
+    window.onload = function () {
+        if (localStorage.getItem("musicAllowed") === "yes") {
+            music.volume = 0.8;
+            music.play().then(() => {
+              
+            }).catch(() => {
+                musicBtn.innerText = "▶ Play Music";
+            });
+        } else {
+            musicBtn.innerText = "▶ Play Music";
+        }
+    };
+
+    // 🎵 Toggle Play / Pause
+    function toggleMusic() {
+        if (music.paused) {
+            music.play();
+            
+            localStorage.setItem("musicAllowed", "yes");
+        } else {
+            music.pause();
+            musicBtn.innerText = "▶ Play Music";
+        }
+    }
+
+    function goBack() {
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>
+
